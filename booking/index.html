@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
-<style id="et-time-css">select[name="time_start"],select[name="time_end"]{cursor:pointer}</style></head>
+<style id="et-time-css">select[name="time_start"],select[name="time_end"]{cursor:pointer}</style><style id="occasion-css">#whc-occasion-other[hidden]{display:none!important}select[name="occasion"]{cursor:pointer}</style></head>
 <body>
   <header class="site-header">
     <div class="header-inner">
@@ -221,7 +221,8 @@
    <fieldset><legend><span>02</span>Your Event</legend><div class="c-fg">
     
     <div class="c-grp c-full"><p>What would you like to book? <i style="font-style:normal;color:var(--acc)">*</i></p><div class="c-opts c-big c-big3"><label class="c-opt"><input type="radio" name="booking_type" value="Full venue buyout" required><span><b>Full venue buyout</b><small>The whole place, just for your guests</small></span></label><label class="c-opt"><input type="radio" name="booking_type" value="Private section or area" required><span><b>Private section or area</b><small>A space set aside for your group</small></span></label><label class="c-opt"><input type="radio" name="booking_type" value="Reserved tables for my group" required><span><b>Reserved tables for my group</b><small>Seats held together during regular hours</small></span></label><label class="c-opt"><input type="radio" name="booking_type" value="Not sure yet" required><span><b>Not sure yet</b><small>We&#x27;ll help you pick the right fit</small></span></label></div></div>
-    <label class="c-f"><span>Type of event <i>*</i></span><select name="event_type" required><option value="">Choose…</option><option>Birthday</option><option>Corporate event</option><option>Holiday party</option><option>Game day / watch party</option><option>Wedding, shower or engagement</option><option>Graduation</option><option>Class or family reunion</option><option>Repast / memorial</option><option>Fundraiser or community event</option><option>Other</option></select></label>
+    <label class="c-f"><span>What is the occasion? <i>*</i></span><select name="occasion" id="whc-occasion" required><option value="">Choose the occasion…</option><option>Birthday</option><option>Anniversary</option><option>Holiday party</option><option>Corporate / work event</option><option>Bachelor / bachelorette party</option><option>Wedding or engagement</option><option>Baby or bridal shower</option><option>Graduation</option><option>Date night</option><option>Game day / watch party</option><option>Class or family reunion</option><option>Repast / celebration of life</option><option>Fundraiser or community event</option><option>Just because / night out</option><option>Other</option></select></label>
+    <label class="c-f" id="whc-occasion-other" hidden><span>Tell us the occasion <i>*</i></span><input type="text" name="occasion_other" maxlength="120" placeholder="e.g. Retirement party"></label>
     <label class="c-f"><span>Guest count <i>*</i></span><input type="number" name="guest_count" min="1" max="5000" inputmode="numeric" required></label>
     <label class="c-f"><span>Event date <i>*</i></span><input type="date" name="date" required></label>
     <label class="c-f"><span>Backup date <em>(optional)</em></span><input type="date" name="alt_date"></label>
@@ -253,10 +254,14 @@
  var form=document.getElementById('whc-form'); if(!form) return;
  var n=new Date(); n.setMinutes(n.getMinutes()-n.getTimezoneOffset()); var today=n.toISOString().slice(0,10);
  var dt=form.querySelector('[name=date]'), alt=form.querySelector('[name=alt_date]'); dt.min=today; alt.min=today;
+ var oc=form.querySelector('[name=occasion]'), ocw=document.getElementById('whc-occasion-other'), oco=form.querySelector('[name=occasion_other]');
+ function ocT(){var o=oc.value==='Other'; ocw.hidden=!o; oco.required=o; if(!o) oco.value='';}
+ if(oc&&ocw&&oco){oc.addEventListener('change',ocT); ocT();}
  form.addEventListener('submit',function(){
+  var occ=oc?(oc.value==='Other'&&oco.value.trim()?oco.value.trim():oc.value):'';
   var nm=form.querySelector('[name=name]').value.trim(), d=dt.value, g=form.querySelector('[name=guest_count]').value;
   var ven=form.querySelector('[name=venue]:checked')||form.querySelector('input[type=hidden][name=venue]');
-  form.querySelector('[name=subject]').value='Booking request: '+nm+(d?' - '+d:'')+(g?' ('+g+' guests)':'')+' - '+(ven?ven.value:"The LOCKEROOM Lounge");
+  form.querySelector('[name=subject]').value='Booking request: '+nm+(occ?' - '+occ:'')+(d?' - '+d:'')+(g?' ('+g+' guests)':'')+' - '+(ven?ven.value:"The LOCKEROOM Lounge");
  });
 })();
 </script>
