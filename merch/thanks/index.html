@@ -39,38 +39,55 @@
   </header>
 
   <main>
+    <style>
+#tyf{max-width:520px;margin:28px auto 0;text-align:left;display:grid;gap:14px}
+#tyf label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;color:var(--heading)}
+#tyf input,#tyf select{width:100%;background:#000;color:var(--white);border:1px solid var(--line);padding:10px 12px;font:400 16px var(--body-font)}
+#tyf .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){#tyf .row{grid-template-columns:1fr}}
+#ty-done{display:none}
+</style>
     <section class="page-title">
       <p class="label">LOCKEROOM Merch</p>
       <h1>Thank You!</h1>
     </section>
     <section class="container center narrow">
-      <p id="ty-line">Your payment went through and your order is in.</p>
-      <p id="ty-next">Pickup orders are ready at the LOCKEROOM, 18290 Livernois Ave, in 2–3 days. We'll reach out when it's ready. Your Square receipt is in your email.</p>
+      <p id="ty-line">Your payment went through and your order is in. Your Square receipt is in your email.</p>
+      <p>Pickup orders are ready at the LOCKEROOM, 18290 Livernois Ave, in 2–3 days. Shipped orders go to the address you entered at checkout.</p>
+      <form id="tyf" name="merch-order" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <p style="margin:0;text-align:center"><b>Last step:</b> send your details to our merch team so we can get your order ready.</p>
+        <input type="hidden" name="form-name" value="merch-order">
+        <p hidden><input name="bot-field"></p>
+        <input type="hidden" name="item"><input type="hidden" name="square_order_id"><input type="hidden" name="square_checkout_id"><input type="hidden" name="square_transaction_id">
+        <div class="row"><div><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div></div>
+        <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <div class="row"><div><label for="f-size">Size(s) ordered</label><input id="f-size" name="size" required placeholder="e.g. L, or 2 x XL"></div>
+        <div><label for="f-ful">Pickup or shipping</label><select id="f-ful" name="fulfillment" required><option value="">Choose one</option><option>Pickup at LOCKEROOM (2-3 days)</option><option>Shipping ($6.90)</option></select></div></div>
+        <button class="btn" type="submit">Send My Order Details</button>
+      </form>
+      <p id="ty-done">Thanks! Our merch team has your order details.</p>
       <p>Questions? Email <a href="mailto:lockeroomlounge@gmail.com">lockeroomlounge@gmail.com</a></p>
       <p><a class="btn" href="/merch/">Back to Merch</a></p>
-      <form name="merch-order" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
-        <input type="hidden" name="form-name" value="merch-order">
-        <input name="bot-field"><input name="item"><input name="size"><input name="fulfillment"><input name="square_order_id"><input name="square_checkout_id"><input name="square_transaction_id"><input name="details">
-      </form>
     </section>
     <script>
     (function(){
       var N={"crewneck": "40th Anniversary Crewneck", "pullover-hoodie": "40th Anniversary Hoodie", "zip-hoodie": "LOCKEROOM Zip Hoodie", "tee": "40th Anniversary T-Shirt", "cropped-hoodie": "40th Anniversary Cropped Hoodie", "snapback": "40th Anniversary Snapback"}, q=new URLSearchParams(location.search);
       var st={}; try{st=JSON.parse(localStorage.getItem('lr-merch')||'{}');}catch(e){}
-      var p=q.get('p')||st.p||'', s=q.get('s')||st.s||'', m=q.get('m')||st.m||'';
+      var p=q.get('p')||st.p||'', item=N[p]||p||'LOCKEROOM merch';
       var oid=q.get('orderId')||q.get('order_id')||'';
-      var item=N[p]||p, ship=m==='ship';
-      if(item) document.getElementById('ty-line').textContent='Your payment went through. Your '+item+(s?' ('+s+')':'')+' is ordered.';
-      if(ship) document.getElementById('ty-next').textContent='We will ship your order to the address you entered at checkout. Your Square receipt is in your email.';
-      var key='lr-merch-sent-'+(oid||q.get('checkoutId')||p+s+m);
-      var sent=false; try{sent=!!localStorage.getItem(key);}catch(e){}
-      if(!p||sent) return;
-      var f=document.forms['merch-order'];
-      f.item.value=item; f.size.value=s; f.fulfillment.value=ship?'SHIP ($6.90 shipping paid)':'PICKUP at LOCKEROOM (ready in 2-3 days)';
-      f.square_order_id.value=oid; f.square_checkout_id.value=q.get('checkoutId')||''; f.square_transaction_id.value=q.get('transactionId')||'';
-      f.details.value='Customer name, email, phone'+(ship?' and shipping address':'')+' are on the order in Square Dashboard > Orders (search the order ID).';
-      fetch('/merch/thanks/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
-        .then(function(r){if(r.ok){try{localStorage.setItem(key,'1');}catch(e){}}});
+      if(N[p]) document.getElementById('ty-line').textContent='Your payment went through. Your '+item+' order is in, and your Square receipt is in your email.';
+      var f=document.getElementById('tyf');
+      f.item.value=item; f.square_order_id.value=oid; f.square_checkout_id.value=q.get('checkoutId')||''; f.square_transaction_id.value=q.get('transactionId')||'';
+      var key='lr-merch-sent-'+(oid||q.get('checkoutId')||p);
+      try{if(localStorage.getItem(key)){f.style.display='none';document.getElementById('ty-done').style.display='block';}}catch(e){}
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sending...';
+        fetch('/merch/thanks/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+          .then(function(r){if(!r.ok) throw 0; try{localStorage.setItem(key,'1');}catch(e){} f.style.display='none'; document.getElementById('ty-done').style.display='block';})
+          .catch(function(){btn.disabled=false; btn.textContent='Send My Order Details'; alert('That did not send. Please try again or email lockeroomlounge@gmail.com.');});
+      });
     })();
     </script>
   </main>
