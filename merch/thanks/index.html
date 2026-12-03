@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merch Order Received - The LOCKEROOM Lounge</title>
+  <meta name="description" content="Thanks for your LOCKEROOM merch order.">
+  <meta property="og:title" content="Merch Order Received - The LOCKEROOM Lounge">
+  <meta property="og:description" content="Thanks for your LOCKEROOM merch order.">
+  <meta property="og:image" content="/merch/img/merch-wall.jpg">
+  <link rel="icon" href="/images/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="nav-toggle" aria-label="Open menu" onclick="document.body.classList.toggle('nav-open')"><span></span><span></span><span></span></button>
+      <nav class="site-nav">
+        <a href="/">Home</a>
+        <a href="/menu/">Menu</a>
+        <a href="/catering/">Catering</a>
+        <a href="/events/">Events</a>
+        <a href="/merch/" class="active">Merch</a>
+        <a href="/employment/">Employment</a>
+        <a href="/about/">About</a>
+        <a href="/booking/">Book an Event</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <a class="brand" href="/"><img src="/images/logo.png" alt="The LOCKEROOM Lounge"></a>
+      <div class="header-right">
+        <a class="icon" href="https://www.facebook.com/LockeroomDetroit/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v10h4V14h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+        <a class="icon" href="https://instagram.com/lockeroomlounge" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a class="btn btn-order" href="https://order.toasttab.com/online/lockeroom-detroit" target="_blank" rel="noopener">Order Online</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <style>
+#tyf{max-width:520px;margin:28px auto 0;text-align:left;display:grid;gap:14px}
+#tyf label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;color:var(--heading)}
+#tyf input,#tyf select{width:100%;background:#000;color:var(--white);border:1px solid var(--line);padding:10px 12px;font:400 16px var(--body-font)}
+#tyf .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){#tyf .row{grid-template-columns:1fr}}
+#ty-done{display:none}
+</style>
+    <section class="page-title">
+      <p class="label">LOCKEROOM Merch</p>
+      <h1>Thank You!</h1>
+    </section>
+    <section class="container center narrow">
+      <p id="ty-line">Your payment went through and your order is in. Your Square receipt is in your email.</p>
+      <p>Pickup orders are ready at the LOCKEROOM, 18290 Livernois Ave, in 2–3 days. Shipped orders go to the address you entered at checkout.</p>
+      <form id="tyf" name="merch-order" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <p style="margin:0;text-align:center"><b>Last step:</b> send your details to our merch team so we can get your order ready.</p>
+        <input type="hidden" name="form-name" value="merch-order">
+        <p hidden><input name="bot-field"></p>
+        <input type="hidden" name="item"><input type="hidden" name="square_order_id"><input type="hidden" name="square_checkout_id"><input type="hidden" name="square_transaction_id">
+        <div class="row"><div><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div></div>
+        <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <div class="row"><div><label for="f-size">Size(s) ordered</label><input id="f-size" name="size" required placeholder="e.g. L, or 2 x XL"></div>
+        <div><label for="f-ful">Pickup or shipping</label><select id="f-ful" name="fulfillment" required><option value="">Choose one</option><option>Pickup at LOCKEROOM (2-3 days)</option><option>Shipping ($6.90)</option></select></div></div>
+        <button class="btn" type="submit">Send My Order Details</button>
+      </form>
+      <p id="ty-done">Thanks! Our merch team has your order details.</p>
+      <p>Questions? Email <a href="mailto:lockeroomlounge@gmail.com">lockeroomlounge@gmail.com</a></p>
+      <p><a class="btn" href="/merch/">Back to Merch</a></p>
+    </section>
+    <script>
+    (function(){
+      var N={"crewneck": "40th Anniversary Crewneck", "pullover-hoodie": "40th Anniversary Hoodie", "zip-hoodie": "LOCKEROOM Zip Hoodie", "tee": "40th Anniversary T-Shirt", "cropped-hoodie": "40th Anniversary Cropped Hoodie", "snapback": "40th Anniversary Snapback"}, q=new URLSearchParams(location.search);
+      var st={}; try{st=JSON.parse(localStorage.getItem('lr-merch')||'{}');}catch(e){}
+      var p=q.get('p')||st.p||'', item=N[p]||p||'LOCKEROOM merch';
+      var oid=q.get('orderId')||q.get('order_id')||'';
+      if(N[p]) document.getElementById('ty-line').textContent='Your payment went through. Your '+item+' order is in, and your Square receipt is in your email.';
+      var f=document.getElementById('tyf');
+      f.item.value=item; f.square_order_id.value=oid; f.square_checkout_id.value=q.get('checkoutId')||''; f.square_transaction_id.value=q.get('transactionId')||'';
+      var key='lr-merch-sent-'+(oid||q.get('checkoutId')||p);
+      try{if(localStorage.getItem(key)){f.style.display='none';document.getElementById('ty-done').style.display='block';}}catch(e){}
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sending...';
+        fetch('/merch/thanks/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+          .then(function(r){if(!r.ok) throw 0; try{localStorage.setItem(key,'1');}catch(e){} f.style.display='none'; document.getElementById('ty-done').style.display='block';})
+          .catch(function(){btn.disabled=false; btn.textContent='Send My Order Details'; alert('That did not send. Please try again or email lockeroomlounge@gmail.com.');});
+      });
+    })();
+    </script>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <img class="footer-logo" src="/images/logo-alt.png" alt="The LOCKEROOM">
+      <p><a href="https://goo.gl/maps/xCQMa3bit1n5iMvn9" target="_blank" rel="noopener">18290 Livernois Ave. Detroit, MI 48221</a></p>
+      <p><a href="mailto:lockeroomlounge@gmail.com">lockeroomlounge@gmail.com</a></p>
+      <p><a href="tel:+13136002199">313-600-2199</a></p>
+      <div class="social">
+        <a class="icon" href="https://www.facebook.com/LockeroomDetroit/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v10h4V14h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+        <a class="icon" href="https://instagram.com/lockeroomlounge" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="yr">2026</span> LOCKEROOM Lounge</p>
+      <nav class="footer-nav">
+        <a href="/">Home</a>
+        <a href="/menu/">Menu</a>
+        <a href="/catering/">Catering</a>
+        <a href="/events/">Events</a>
+        <a href="/merch/" class="active">Merch</a>
+        <a href="/employment/">Employment</a>
+        <a href="/about/">About</a>
+        <a href="/booking/">Book an Event</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
