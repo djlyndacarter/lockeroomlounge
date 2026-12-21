@@ -185,6 +185,7 @@
 #whc .c-link{background:none;border:0;padding:6px 0;color:var(--head);font:500 15px/1.4 var(--bf);text-decoration:underline;cursor:pointer;text-align:left}
 #whc .c-banner{grid-column:1/-1;border-left:4px solid var(--acc);background:var(--field);color:var(--head);padding:12px 16px;font-size:15px}
 #whc .c-banner a{color:var(--head);font-weight:600;text-decoration:underline}
+#whc[data-toast-url] input[type=date]{color-scheme:dark}
 #whc.c-paynow .c-q,#whc.c-paynow .c-ch,#whc.c-paynow .c-bar,#whc.c-paynow .c-form-wrap{display:none !important}
 </style>
 <div id="whc" data-toast-url="">
@@ -347,6 +348,7 @@
  function today(){ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }
  function days(v){ return Math.round((Date.parse(v+'T00:00:00Z')-Date.parse(today()+'T00:00:00Z'))/864e5); }
  gd.min=fd.min=today();
+ if(!URL_) document.getElementById('whc-gate-hint').textContent="4 or more days ahead: send your order and we'll email a secure Toast payment link. Less than 4 days: we'll approve it or get back to you within 24 hours.";
  function payButton(){ return '<a class="c-b" href="'+URL_.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">Order &amp; Pay with Toast</a>'; }
  function update(viaForm){
   var v=fd.value, d=v?days(v):NaN, ok=!isNaN(d)&&d>=0, early=ok&&d>=LEAD;
