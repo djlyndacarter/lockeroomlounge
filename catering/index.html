@@ -174,18 +174,37 @@
 }
 @media (prefers-reduced-motion:reduce){#whc .c-bar{transition:none}}
 </style>
-<div id="whc">
+<style id="whc-toast-css">
+#whc .c-gate{padding:44px 0 0}
+#whc .c-gate-box{max-width:900px;margin:0 auto;background:var(--panel);border:2px solid var(--acc);border-radius:var(--r);padding:26px 26px 24px;display:grid;gap:16px}
+#whc .c-gate-box h2{font-size:clamp(24px,3.4vw,34px)}
+#whc .c-gate-box label.c-f{max-width:320px}
+#whc .c-gate-msg{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px;justify-items:start}
+#whc .c-gate-msg h3{font-size:22px}
+#whc [hidden]{display:none !important}
+#whc .c-link{background:none;border:0;padding:6px 0;color:var(--head);font:500 15px/1.4 var(--bf);text-decoration:underline;cursor:pointer;text-align:left}
+#whc .c-banner{grid-column:1/-1;border-left:4px solid var(--acc);background:var(--field);color:var(--head);padding:12px 16px;font-size:15px}
+#whc .c-banner a{color:var(--head);font-weight:600;text-decoration:underline}
+#whc.c-paynow .c-q,#whc.c-paynow .c-ch,#whc.c-paynow .c-bar,#whc.c-paynow .c-form-wrap{display:none !important}
+</style>
+<div id="whc" data-toast-url="">
  <section class="c-hero"><div class="c-w">
   <p class="c-kick">Drinks · Food · Sports · Detroit Est. 1985</p>
   <h1>Catering</h1>
   <p class="c-lead">Wings, bites and a build-your-own taco bar for game days, office lunches, birthdays and every celebration in between. Order by the pan, pick it up on Livernois or have it delivered.</p>
-  <div class="c-btns"><a class="c-b" href="#whc-request">Start a Catering Request</a><a class="c-b c-o" href="/catering/lockeroom-catering-menu.pdf" target="_blank" rel="noopener">Download Menu (PDF)</a></div>
+  <div class="c-btns"><a class="c-b" href="#whc-when">Start Your Order</a><a class="c-b c-o" href="/catering/lockeroom-catering-menu.pdf" target="_blank" rel="noopener">Download Menu (PDF)</a></div>
   <ol class="c-steps">
-   <li><b><span>1</span>Pick your food</b>Tap + on anything below to add full or half pans to your request.</li>
-   <li><b><span>2</span>Tell us about your event</b>Date, time, guest count, budget, and pickup or delivery.</li>
-   <li><b><span>3</span>We confirm</b>Our team reaches out to confirm availability and your final quote.</li>
+   <li><b><span>1</span>Pick your date</b>Tell us when you need your food. That decides how you order.</li>
+   <li><b><span>2</span>4+ days ahead</b>Send your order and we'll reply with a secure Toast payment link.</li>
+   <li><b><span>3</span>Under 4 days</b>Send a request. We approve it or get back to you within 24 hours.</li>
   </ol>
  </div></section>
+ <section class="c-gate" id="whc-when"><div class="c-w"><div class="c-gate-box">
+  <h2>When do you need your food?</h2>
+  <label class="c-f">Catering date<input type="date" id="whc-gate-date"></label>
+  <p id="whc-gate-hint">4 or more days ahead: order and pay online. Less than 4 days: send a request and we'll answer within 24 hours.</p>
+  <div class="c-gate-msg" id="whc-gate-msg" aria-live="polite" hidden></div>
+ </div></div></section>
  <section class="c-sec"><div class="c-w"><div class="c-sec-h"><h2>Starters</h2></div><div class="c-grid"><div class="c-it" data-id="wings"><h3>Wings</h3><p class="c-d">Tossed in our signature LOCKEROOM Rub.</p><div class="c-row" data-k="wings.full" data-name="Wings" data-size="Full Pan" data-detail="50–55 wings" data-price="150"><div class="c-lbl">Full Pan<small>50–55 wings</small></div><div class="c-pr">$150</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Wings Full Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Wings Full Pan quantity"><button type="button" data-d="1" aria-label="Add one Wings Full Pan">+</button></div></div><div class="c-row" data-k="wings.half" data-name="Wings" data-size="Half Pan" data-detail="20–25 wings" data-price="80"><div class="c-lbl">Half Pan<small>20–25 wings</small></div><div class="c-pr">$80</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Wings Half Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Wings Half Pan quantity"><button type="button" data-d="1" aria-label="Add one Wings Half Pan">+</button></div></div></div><div class="c-it" data-id="eggrolls"><h3>Southwest Chicken Eggrolls</h3><p class="c-d">Topped with chipotle ranch and parmesan cheese.</p><div class="c-row" data-k="eggrolls.full" data-name="Southwest Chicken Eggrolls" data-size="Full Pan" data-detail="" data-price="100"><div class="c-lbl">Full Pan</div><div class="c-pr">$100</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Southwest Chicken Eggrolls Full Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Southwest Chicken Eggrolls Full Pan quantity"><button type="button" data-d="1" aria-label="Add one Southwest Chicken Eggrolls Full Pan">+</button></div></div><div class="c-row" data-k="eggrolls.half" data-name="Southwest Chicken Eggrolls" data-size="Half Pan" data-detail="" data-price="55"><div class="c-lbl">Half Pan</div><div class="c-pr">$55</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Southwest Chicken Eggrolls Half Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Southwest Chicken Eggrolls Half Pan quantity"><button type="button" data-d="1" aria-label="Add one Southwest Chicken Eggrolls Half Pan">+</button></div></div></div><div class="c-it" data-id="cheesesticks"><h3>Cheesesticks</h3><p class="c-d">Topped with parmesan cheese, served with marinara and ranch.</p><div class="c-row" data-k="cheesesticks.full" data-name="Cheesesticks" data-size="Full Pan" data-detail="60–70 sticks" data-price="100"><div class="c-lbl">Full Pan<small>60–70 sticks</small></div><div class="c-pr">$100</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Cheesesticks Full Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Cheesesticks Full Pan quantity"><button type="button" data-d="1" aria-label="Add one Cheesesticks Full Pan">+</button></div></div><div class="c-row" data-k="cheesesticks.half" data-name="Cheesesticks" data-size="Half Pan" data-detail="30–35 sticks" data-price="55"><div class="c-lbl">Half Pan<small>30–35 sticks</small></div><div class="c-pr">$55</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Cheesesticks Half Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Cheesesticks Half Pan quantity"><button type="button" data-d="1" aria-label="Add one Cheesesticks Half Pan">+</button></div></div></div><div class="c-it" data-id="salad"><h3>Tossed Salad</h3><p class="c-d">Spring mix, tomato, onions, shredded mixed cheese and croutons. Ranch or Italian dressing.</p><div class="c-row" data-k="salad.full" data-name="Tossed Salad" data-size="Full Pan" data-detail="" data-price="50"><div class="c-lbl">Full Pan</div><div class="c-pr">$50</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Tossed Salad Full Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Tossed Salad Full Pan quantity"><button type="button" data-d="1" aria-label="Add one Tossed Salad Full Pan">+</button></div></div><div class="c-row" data-k="salad.half" data-name="Tossed Salad" data-size="Half Pan" data-detail="" data-price="30"><div class="c-lbl">Half Pan</div><div class="c-pr">$30</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Tossed Salad Half Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Tossed Salad Half Pan quantity"><button type="button" data-d="1" aria-label="Add one Tossed Salad Half Pan">+</button></div></div><div class="c-ch"><label>Dressing<select data-c="Dressing"><option value="">Choose…</option><option>Ranch</option><option>Italian</option><option>Both</option></select></label></div></div></div></div></section><section class="c-sec"><div class="c-w"><div class="c-sec-h"><h2>The Bites</h2></div><div class="c-grid"><div class="c-it" data-id="chickenbites"><h3>Chicken Bites</h3><p class="c-d">Grilled with onions and peppers.</p><div class="c-row" data-k="chickenbites.full" data-name="Chicken Bites" data-size="Full Pan" data-detail="" data-price="150"><div class="c-lbl">Full Pan</div><div class="c-pr">$150</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Chicken Bites Full Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Chicken Bites Full Pan quantity"><button type="button" data-d="1" aria-label="Add one Chicken Bites Full Pan">+</button></div></div><div class="c-row" data-k="chickenbites.half" data-name="Chicken Bites" data-size="Half Pan" data-detail="" data-price="80"><div class="c-lbl">Half Pan</div><div class="c-pr">$80</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Chicken Bites Half Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Chicken Bites Half Pan quantity"><button type="button" data-d="1" aria-label="Add one Chicken Bites Half Pan">+</button></div></div></div><div class="c-it" data-id="veganbites"><h3>Vegan Chicken Bites</h3><p class="c-d">Deep fried and served with your choice of sauce.</p><div class="c-row" data-k="veganbites.full" data-name="Vegan Chicken Bites" data-size="Full Pan" data-detail="" data-price="150"><div class="c-lbl">Full Pan</div><div class="c-pr">$150</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Vegan Chicken Bites Full Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Vegan Chicken Bites Full Pan quantity"><button type="button" data-d="1" aria-label="Add one Vegan Chicken Bites Full Pan">+</button></div></div><div class="c-row" data-k="veganbites.half" data-name="Vegan Chicken Bites" data-size="Half Pan" data-detail="" data-price="80"><div class="c-lbl">Half Pan</div><div class="c-pr">$80</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Vegan Chicken Bites Half Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Vegan Chicken Bites Half Pan quantity"><button type="button" data-d="1" aria-label="Add one Vegan Chicken Bites Half Pan">+</button></div></div><div class="c-ch"><label>Sauce<input type="text" data-c="Sauce" placeholder="Your pick"></label></div></div><div class="c-it" data-id="salmonbites"><h3>Salmon Bites</h3><p class="c-d">Grilled with onions and peppers, or fried. Choice of sauce.</p><div class="c-row" data-k="salmonbites.full" data-name="Salmon Bites" data-size="Full Pan" data-detail="" data-price="200"><div class="c-lbl">Full Pan</div><div class="c-pr">$200</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Salmon Bites Full Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Salmon Bites Full Pan quantity"><button type="button" data-d="1" aria-label="Add one Salmon Bites Full Pan">+</button></div></div><div class="c-row" data-k="salmonbites.half" data-name="Salmon Bites" data-size="Half Pan" data-detail="" data-price="110"><div class="c-lbl">Half Pan</div><div class="c-pr">$110</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Salmon Bites Half Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Salmon Bites Half Pan quantity"><button type="button" data-d="1" aria-label="Add one Salmon Bites Half Pan">+</button></div></div><div class="c-ch"><label>Style<select data-c="Style"><option value="">Choose…</option><option>Grilled with onions &amp; peppers</option><option>Fried</option></select></label><label>Sauce<input type="text" data-c="Sauce" placeholder="Your pick"></label></div></div><div class="c-it" data-id="catfishbites"><h3>Catfish Bites</h3><p class="c-d">Deep fried and served with your choice of sauce.</p><div class="c-row" data-k="catfishbites.full" data-name="Catfish Bites" data-size="Full Pan" data-detail="80–85 pieces" data-price="175"><div class="c-lbl">Full Pan<small>80–85 pieces</small></div><div class="c-pr">$175</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Catfish Bites Full Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Catfish Bites Full Pan quantity"><button type="button" data-d="1" aria-label="Add one Catfish Bites Full Pan">+</button></div></div><div class="c-row" data-k="catfishbites.half" data-name="Catfish Bites" data-size="Half Pan" data-detail="" data-price="95"><div class="c-lbl">Half Pan</div><div class="c-pr">$95</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Catfish Bites Half Pan">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Catfish Bites Half Pan quantity"><button type="button" data-d="1" aria-label="Add one Catfish Bites Half Pan">+</button></div></div><div class="c-ch"><label>Sauce<input type="text" data-c="Sauce" placeholder="Your pick"></label></div></div></div></div></section><section class="c-sec"><div class="c-w"><div class="c-feat"><span class="c-badge">Feeds 25</span><div class="c-grid"><div class="c-it" data-id="tacobar"><h3>Taco Bar</h3><p class="c-d">Pick your protein. Toppings: lettuce, tomato, onions, sour cream, salsa, shredded cheese and soft tortilla shells.</p><div class="c-row" data-k="tacobar.beef" data-name="Taco Bar" data-size="Beef" data-detail="feeds 25" data-price="200"><div class="c-lbl">Beef<small>feeds 25</small></div><div class="c-pr">$200</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Taco Bar Beef">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Taco Bar Beef quantity"><button type="button" data-d="1" aria-label="Add one Taco Bar Beef">+</button></div></div><div class="c-row" data-k="tacobar.chicken" data-name="Taco Bar" data-size="Chicken" data-detail="feeds 25" data-price="240"><div class="c-lbl">Chicken<small>feeds 25</small></div><div class="c-pr">$240</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Taco Bar Chicken">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Taco Bar Chicken quantity"><button type="button" data-d="1" aria-label="Add one Taco Bar Chicken">+</button></div></div><div class="c-row" data-k="tacobar.salmon" data-name="Taco Bar" data-size="Salmon" data-detail="feeds 25" data-price="280"><div class="c-lbl">Salmon<small>feeds 25</small></div><div class="c-pr">$280</div><div class="c-q"><button type="button" data-d="-1" aria-label="Remove one Taco Bar Salmon">−</button><input class="c-qi" type="number" inputmode="numeric" min="0" max="999" value="0" aria-label="Taco Bar Salmon quantity"><button type="button" data-d="1" aria-label="Add one Taco Bar Salmon">+</button></div></div></div></div></div></div></section>
  <div class="c-w"><p class="c-fine">Delivery and service fees are quoted at booking. Prices and availability subject to change.</p></div>
 
@@ -197,6 +216,7 @@
    <input type="hidden" name="subject" value="New catering request - The LOCKEROOM Lounge" data-remove-prefix>
    <input type="hidden" name="venue" value="The LOCKEROOM Lounge">
    <input type="hidden" name="estimated_food_total" value="">
+   <input type="hidden" name="order_type" value="">
    <p class="c-hp"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
    <fieldset><legend><span>01</span>Your Info</legend><div class="c-fg">
@@ -246,8 +266,9 @@
     <label class="c-chk c-full"><input type="checkbox" name="sms-consent" value="yes"> <span>Text me updates from The LOCKEROOM. Up to 2 messages per week; reply STOP to opt out. <a href="/terms/">Terms</a></span></label>
    </div></fieldset>
 
+   <div class="c-banner" id="whc-banner" role="status" hidden></div>
    <div class="c-submit"><button class="c-b" type="submit">Send Catering Request</button>
-    <p>Sending a request does not place an order or charge you. We'll contact you to confirm availability, final pricing, and any delivery or service fees.</p></div>
+    <p data-d="Sending a request does not place an order or charge you. We&#x27;ll contact you to confirm availability, final pricing, and any delivery or service fees.">Sending a request does not place an order or charge you. We'll contact you to confirm availability, final pricing, and any delivery or service fees.</p></div>
   </form>
   <p class="c-contact">The LOCKEROOM Lounge · 18290 Livernois Ave, Detroit, MI 48221 · <a href="mailto:catering@wrightbars.com">catering@wrightbars.com</a></p>
  </div></section>
@@ -314,6 +335,57 @@
   subj.value='Catering request: '+nm+(d?' - '+d:'')+(g?' ('+g+' guests)':'')+' - '+"The LOCKEROOM Lounge";
  });
  render();
+})();
+</script>
+<script id="whc-toast-js">
+(function(){
+ var root=document.getElementById('whc'); if(!root) return;
+ var LEAD=4, URL_=root.getAttribute('data-toast-url')||'';
+ var form=document.getElementById('whc-form'), fd=form.querySelector('[name=date]'), gd=document.getElementById('whc-gate-date');
+ var msg=document.getElementById('whc-gate-msg'), type=form.querySelector('[name=order_type]'), subj=form.querySelector('[name=subject]');
+ var btn=form.querySelector('.c-submit button'), note=form.querySelector('.c-submit p'), ban=document.getElementById('whc-banner');
+ function today(){ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }
+ function days(v){ return Math.round((Date.parse(v+'T00:00:00Z')-Date.parse(today()+'T00:00:00Z'))/864e5); }
+ gd.min=fd.min=today();
+ function payButton(){ return '<a class="c-b" href="'+URL_.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">Order &amp; Pay with Toast</a>'; }
+ function update(viaForm){
+  var v=fd.value, d=v?days(v):NaN, ok=!isNaN(d)&&d>=0, early=ok&&d>=LEAD;
+  root.classList.toggle('c-paynow',early&&!!URL_&&!viaForm);
+  msg.hidden=!ok; ban.hidden=!ok;
+  if(!ok){ type.value='Date not set'; btn.textContent='Send Catering Request'; note.textContent=note.getAttribute('data-d'); return; }
+  if(early&&URL_){
+   type.value='4+ days ahead - customer sent a request instead of paying online';
+   msg.innerHTML='<h3>You can order and pay now</h3><p>Choose your items and pay on our secure Toast checkout. Select the same date there.</p>'+payButton()+'<button type="button" class="c-link" id="whc-custom">Need something custom? Send a request instead</button>';
+   ban.innerHTML='Your date is 4 or more days away, so you can <a href="'+URL_.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">order and pay now with Toast</a>, or finish this request for a custom order.';
+   btn.textContent='Send Catering Request';
+   note.textContent="Sending a request does not charge you. We'll contact you to confirm details and pricing.";
+  } else if(early){
+   type.value='4+ days ahead - send Toast payment link';
+   msg.innerHTML='<h3>You have time to lock it in</h3><p>Add your items below and send your order. We\'ll email you a secure Toast payment link.</p><a class="c-b" href="#whc-menu-top">Choose Your Food</a>';
+   ban.textContent="Your date is 4 or more days away. Send your order and we'll email you a secure Toast payment link.";
+   btn.textContent='Send My Order';
+   note.textContent='You are not charged on this page. Your order is confirmed once you pay through the Toast link we email you.';
+  } else {
+   type.value='UNDER 4 DAYS - needs approval within 24 hours';
+   msg.innerHTML='<h3>This one needs our approval</h3><p>Your date is less than 4 days away. Add your items below and send a request. We\'ll approve it or get back to you within 24 hours. You won\'t be charged unless it\'s approved.</p><a class="c-b" href="#whc-menu-top">Choose Your Food</a>';
+   ban.textContent="Your date is less than 4 days away, so this order needs approval. We'll answer within 24 hours. You won't be charged unless it's approved.";
+   btn.textContent='Send for Approval';
+   note.textContent='Your order is not confirmed until we approve it. We answer within 24 hours.';
+  }
+ }
+ gd.addEventListener('change',function(){ fd.value=gd.value; update(false); });
+ fd.addEventListener('change',function(){ gd.value=fd.value; update(true); });
+ root.addEventListener('click',function(e){
+  if(e.target.id!=='whc-custom') return;
+  update(true); document.getElementById('whc-menu-top').scrollIntoView({behavior:'smooth'});
+ });
+ // Runs after the page's own submit handler, which writes the base subject line.
+ form.addEventListener('submit',function(){
+  update(true);
+  if(/^UNDER/.test(type.value)) subj.value='APPROVAL NEEDED (under 4 days) - '+subj.value;
+  else if(/payment link$/.test(type.value)) subj.value='SEND PAYMENT LINK (4+ days) - '+subj.value;
+ });
+ update(true);
 })();
 </script>
 
